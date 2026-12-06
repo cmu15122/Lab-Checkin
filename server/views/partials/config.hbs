@@ -1,4 +1,4 @@
-<form method="POST" action="/precept/admin/writeconfig" target="_self">
+<form method="POST" action="{{basePath}}/admin/writeconfig" target="_self">
 	<div class="field is-horizontal">
 		<div class="field-body">
 			<div class="field">
@@ -68,7 +68,7 @@
 		<label class="checkbox">
 			<input type="hidden" name="manualPrecept" value="off">
 			<input type="checkbox" name="manualPrecept" {{checked config.manualPrecept}} />
-			Allow manual precept entry
+			Allow manual {{termLower}} entry
 		</label>
 	</div>
 	<div class="field">
@@ -80,7 +80,7 @@
 				{{else}}
 					You have enabled a feature that requires data about students and section registration for {{course}}. Please upload this information
 				{{/if}}
-				on the <a href="/precept/admin/students">students page</a>.
+				on the <a href="{{basePath}}/admin/students">students page</a>.
 			</p>
 		</div>
 		<div id="section-data">
@@ -153,8 +153,8 @@
 			<input type="checkbox" name="allowOverride" {{checked config.allowOverride}} />
 			Allow flag override at check-in
 		</label>
-		<script src="/precept/javascripts/config-display.js"></script>
-		<script src="/precept/javascripts/file-reader.js"></script>
+		<script src="{{basePath}}/javascripts/config-display.js"></script>
+		<script src="{{basePath}}/javascripts/file-reader.js"></script>
 	</div>
 	<div class="field">
 		<div class="control">

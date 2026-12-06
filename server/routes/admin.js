@@ -10,6 +10,7 @@ const Entry = require('./../models/Entry');
 const Student = require('./../models/Student');
 const adminRequired = require('./../util/adminRequired');
 const version = require('./../util/version');
+const { url, term } = require('./../util/branding');
 
 const router = express.Router();
 
@@ -27,7 +28,7 @@ function appData() {
 
 /* GET admin console -> data */
 router.get('/', (req, res) => {
-  res.redirect('/precept/admin/data');
+  res.redirect(url('/admin/data'));
 });
 
 // parse a query from the data page
@@ -174,7 +175,8 @@ router.post('/getcsv', (req, res, next) => {
         'student_id',
         'section',
         'score',
-        'precept',
+        // stored as `precept` in the db; column header follows the display name
+        { label: term, value: 'precept' },
         'date',
         'ta',
         'flags',
@@ -237,7 +239,7 @@ router.post('/adduser', (req, res, next) => {
       admin: admin === 'on',
     }, (saveErr) => {
       if (saveErr) return next(createError(500, saveErr));
-      return res.redirect('/precept/admin/users?success=user+add');
+      return res.redirect(url('/admin/users?success=user+add'));
     });
   });
 });
@@ -253,7 +255,7 @@ router.post('/removeuser', (req, res, next) => {
   // query user with given _id and delete it
   User.remove({ _id: student_id }, (err) => {
     if (err) return next(createError(500, err));
-    return res.redirect('/precept/admin/users?success=user+delete');
+    return res.redirect(url('/admin/users?success=user+delete'));
   });
 });
 
@@ -273,7 +275,7 @@ router.post('/enrollstudents', (req, res, next) => {
     function iterItems(i, err) {
       if (err) return next(createError(500, err));
       if (i === json.length) {
-        return res.redirect('/precept/admin/students?success=student+registration');
+        return res.redirect(url('/admin/students?success=student+registration'));
       }
 
       const item = json[i];
@@ -294,7 +296,7 @@ router.post('/removestudents', (req, res, next) => {
   // query all students and delete them
   Student.deleteMany({}).exec((err) => {
     if (err) return next(createError(500, err));
-    return res.redirect('/precept/admin/students?success=student+registration+delete');
+    return res.redirect(url('/admin/students?success=student+registration+delete'));
   });
 });
 
@@ -308,7 +310,7 @@ router.post('/writeconfig', (req, res, next) => {
       // save final config to disk
       config.save((saveErr) => {
         if (saveErr) iterItems(null, saveErr);
-        return res.redirect('/precept/admin/config?success=settings+change');
+        return res.redirect(url('/admin/config?success=settings+change'));
       });
       return;
     }

@@ -337,3 +337,46 @@
 4. Login to the server by clicking on `Admin Console` and logging in with the Google account corresponding to the email domain you used earlier.
 
 5. Add remaining TAs through the TA page.
+
+
+## Naming and URL Prefix
+
+The app is served under a path prefix (e.g. `https://cs122.andrew.cmu.edu/recitation`). nginx strips the prefix before requests reach the app, so the app itself always serves from `/`.
+
+### Display name
+
+The name shown in the UI ("Recitation", "Precept", "Lab", ...) is set in `server/naming.json`:
+
+```json
+{
+  "term": "Recitation",
+  "termPlural": "Recitations"
+}
+```
+
+Change it in the repo, commit, then pull and `pm2 restart` on the server. **Do not edit `naming.json` directly on the server**.
+
+Internal names do not follow the display name and should not be renamed casually:
+- the database field on check-in entries is `precept` (e.g. `db.entries.find({precept: "3"})`); entries from before Fall 2024 may use `lab`
+- the config key is `manualPrecept`
+- the API route is `/admin/assignprecept`
+
+### URL prefix
+
+The prefix comes from the path in `CMULAB_LOC` in `server/.env`. Each prefix needs an nginx location block that strips it and proxies to the app:
+
+```nginx
+location /recitation/ {
+    include  /etc/nginx/mime.types;
+    rewrite /recitation/(.*) /$1 break;
+    proxy_pass http://labcheckin/;
+}
+```
+
+To move to a new prefix:
+
+1. Add `<new CMULAB_LOC>/login/callback` to the Google OAuth client's authorized redirect URIs (allow time for it to take effect).
+2. Add an nginx block for the new prefix, then `sudo nginx -t && sudo systemctl reload nginx`.
+3. Set `CMULAB_LOC` to the new URL in `server/.env` and `pm2 restart` the app.
+
+**Keep the blocks for old prefixes** (`/lab/`, `/precept/`). Printed handouts and saved QR codes point at them; requests through an old prefix still reach the app, which then links and redirects to the current prefix.

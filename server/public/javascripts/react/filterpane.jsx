@@ -52,9 +52,9 @@ class FilterPane extends React.Component {
               </div>
             </div>
             <div className='field'>
-              <label className='label'>Precept:</label>
+              <label className='label'>{window.CMULAB.term}:</label>
               <div className='control'>
-                <input className='input' name='precept' type='text' placeholder='Example: quacks precept' value={filters.precept} onChange={updateFilters} />
+                <input className='input' name='precept' type='text' placeholder={`Example: quacks ${window.CMULAB.term.toLowerCase()}`} value={filters.precept} onChange={updateFilters} />
               </div>
             </div>
             <div className='field'>

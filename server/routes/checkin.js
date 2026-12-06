@@ -7,6 +7,7 @@ const convertDate = require('./../util/convertDate');
 const Entry = require('./../models/Entry');
 const Student = require('./../models/Student');
 const taRequired = require('../util/taRequired');
+const { url } = require('./../util/branding');
 
 const router = express.Router();
 
@@ -193,7 +194,7 @@ router.post('/:student_id', taRequired, (req, res, next) => {
           to: `${student_id}@${config.get('emailDomain')}`,
           subject: `You have been checked in to ${config.get('course')}!`,
           html: `
-            <h4>You have been checked in through <a href="https://cs122.andrew.cmu.edu/precept">CMULab</a> for ${config.get('course')}!</h4>
+            <h4>You have been checked in through <a href="${process.env.CMULAB_LOC}">CMULab</a> for ${config.get('course')}!</h4>
             <p>Please verify the contents of this email and ask your TA <span style="font-weight: bold">immediately</span> regarding any questions or clarifications.</p>
             <p><span style="font-weight: bold">Student ID:</span> ${student_id}
             <br /><span style="font-weight: bold">Section:</span> ${section.toUpperCase()}
@@ -210,10 +211,10 @@ router.post('/:student_id', taRequired, (req, res, next) => {
 
         // send the message
         email.sendMail(message)
-          .then(() => res.redirect('/precept/ta?success=check-in'))
+          .then(() => res.redirect(url('/ta?success=check-in')))
           .catch(emailErr => next(createError(500, emailErr)));
       } else {
-        return res.redirect('/precept/ta?success=check-in');
+        return res.redirect(url('/ta?success=check-in'));
       }
     });
   });

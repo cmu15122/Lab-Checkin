@@ -15,6 +15,7 @@ require('dotenv').config();
 
 const config = require('./util/config');
 const helpers = require('./util/helpers');
+const branding = require('./util/branding');
 const User = require('./models/User');
 const Student = require('./models/Student');
 const indexRouter = require('./routes/index');
@@ -35,6 +36,17 @@ app.engine('hbs', hbs({
   helpers,
 }));
 app.set('view engine', 'hbs');
+
+// make display name and URL prefix available to every template
+// (`clientConfig` is serialized into window.CMULAB for the React pages)
+Object.assign(app.locals, {
+  term: branding.term,
+  termLower: branding.termLower,
+  termPlural: branding.termPlural,
+  termPluralLower: branding.termPluralLower,
+  basePath: branding.basePath,
+  clientConfig: { basePath: branding.basePath, term: branding.term },
+});
 
 // various plugins
 app.use(logger('dev'));
@@ -101,12 +113,12 @@ app.use('/qrcode', qrcodeRouter);
 app.post('/go', (req, res) => {
   let { student_id } = req.body;
   // if student_id is not provided, go to home page
-  if (!student_id) return res.redirect('/precept');
+  if (!student_id) return res.redirect(branding.url('/'));
   student_id = student_id.trim();
   // convert student_id to lowercase if necessary
   if (config.get('lowercaseStudents')) student_id = student_id.toLowerCase();
   // go to checkin page for student
-  res.redirect(`/precept/checkin/${student_id}`);
+  res.redirect(branding.url(`/checkin/${student_id}`));
 });
 
 // catch 404 and forward to error handler

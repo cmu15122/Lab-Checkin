@@ -107,7 +107,7 @@ var FlagDropdown = function (_React$Component) {
               '\xA0 Go to the ',
               React.createElement(
                 'a',
-                { href: '/precept/admin/students' },
+                { href: window.CMULAB.basePath + '/admin/students' },
                 'students page'
               ),
               ' to update student registration data.'
@@ -123,7 +123,7 @@ var FlagDropdown = function (_React$Component) {
               '\xA0 Update section and time slot data ',
               React.createElement(
                 'a',
-                { href: '/precept/admin/settings' },
+                { href: window.CMULAB.basePath + '/admin/config' },
                 'in settings'
               ),
               '.'

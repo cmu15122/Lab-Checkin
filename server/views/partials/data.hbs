@@ -1,14 +1,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/16.7.0/umd/react.production.min.js" crossorigin></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/16.7.0/umd/react-dom.production.min.js" crossorigin></script>
 <script crossorigin src="https://unpkg.com/axios/dist/axios.min.js"></script>
-<script src="/precept/javascripts/download.js"></script>
+<script>axios.defaults.baseURL = window.CMULAB.basePath; // React code posts to '/admin/...'; this adds the URL prefix</script>
+<script src="{{basePath}}/javascripts/download.js"></script>
 
 <div id="root"></div>
 
-<script src="/precept/javascripts/filterpane.js"></script>
-<script src="/precept/javascripts/datadownload.js"></script>
-<script src="/precept/javascripts/dataviewbar.js"></script>
-<script src="/precept/javascripts/flags.js"></script>
-<script src="/precept/javascripts/datarow.js"></script>
-<script src="/precept/javascripts/datatable.js"></script>
-<script src="/precept/javascripts/dataview.js"></script>
+<script src="{{basePath}}/javascripts/filterpane.js"></script>
+<script src="{{basePath}}/javascripts/datadownload.js"></script>
+<script src="{{basePath}}/javascripts/dataviewbar.js"></script>
+<script src="{{basePath}}/javascripts/flags.js"></script>
+<script src="{{basePath}}/javascripts/datarow.js"></script>
+<script src="{{basePath}}/javascripts/datatable.js"></script>
+<script src="{{basePath}}/javascripts/dataview.js"></script>

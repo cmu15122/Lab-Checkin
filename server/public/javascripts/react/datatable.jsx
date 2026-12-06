@@ -45,7 +45,7 @@ class DataTable extends React.Component {
       ['Section', 'section'],
       ['Student ID', 'student_id'],
       ['Score', 'score'],
-      ['Precept', 'precept'],
+      [window.CMULAB.term, 'precept'],
       ['Date', 'date'],
       ['TA', 'ta'],
       ['Flags', 'flags'],
@@ -58,7 +58,7 @@ class DataTable extends React.Component {
             {name === 'precept' &&
               <div className={`dropdown ${preceptActive ? 'is-active' : ''}`}>
                 <div className='dropdown-trigger'>
-                  <a className='tooltip' data-tooltip='Assign precept' onClick={this.togglePrecept}>
+                  <a className='tooltip' data-tooltip={`Assign ${window.CMULAB.term.toLowerCase()}`} onClick={this.togglePrecept}>
                     <span className='icon has-text-info'>
                       <i className='fas fa-pencil-alt'></i>
                     </span>
@@ -70,14 +70,14 @@ class DataTable extends React.Component {
                       <form onSubmit={this.sendPrecept}>
                         <div className='field'>
                           <div className='control'>
-                            <input className='input is-small' type='text' placeholder='Example: quacks precept' onChange={this.onChangePrecept} />
+                            <input className='input is-small' type='text' placeholder={`Example: quacks ${window.CMULAB.term.toLowerCase()}`} onChange={this.onChangePrecept} />
                           </div>
                         </div>
                         <div className='field'>
                           <label className='checkbox'>
                             <input type='checkbox' onChange={this.onChangePreserve} />
                             &nbsp;
-                            Preserve existing precept designations
+                            Preserve existing {window.CMULAB.term.toLowerCase()} designations
                           </label>
                         </div>
                         <div className='field'>

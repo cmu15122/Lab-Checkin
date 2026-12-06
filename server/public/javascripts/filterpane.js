@@ -137,12 +137,13 @@ var FilterPane = function (_React$Component) {
                 React.createElement(
                   'label',
                   { className: 'label' },
-                  'Precept:'
+                  window.CMULAB.term,
+                  ':'
                 ),
                 React.createElement(
                   'div',
                   { className: 'control' },
-                  React.createElement('input', { className: 'input', name: 'precept', type: 'text', placeholder: 'Example: quacks precept', value: filters.precept, onChange: updateFilters })
+                  React.createElement('input', { className: 'input', name: 'precept', type: 'text', placeholder: 'Example: quacks ' + window.CMULAB.term.toLowerCase(), value: filters.precept, onChange: updateFilters })
                 )
               ),
               React.createElement(

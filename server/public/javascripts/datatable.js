@@ -81,7 +81,7 @@ var DataTable = function (_React$Component) {
           studentVisibility = _state2.studentVisibility,
           preceptActive = _state2.preceptActive;
 
-      var columns = [['Section', 'section'], ['Student ID', 'student_id'], ['Score', 'score'], ['Precept', 'precept'], ['Date', 'date'], ['TA', 'ta'], ['Flags', 'flags']];
+      var columns = [['Section', 'section'], ['Student ID', 'student_id'], ['Score', 'score'], [window.CMULAB.term, 'precept'], ['Date', 'date'], ['TA', 'ta'], ['Flags', 'flags']];
       return React.createElement(
         'table',
         { className: 'table is-hoverable is-fullwidth' },
@@ -107,7 +107,7 @@ var DataTable = function (_React$Component) {
                     { className: 'dropdown-trigger' },
                     React.createElement(
                       'a',
-                      { className: 'tooltip', 'data-tooltip': 'Assign precept', onClick: _this2.togglePrecept },
+                      { className: 'tooltip', 'data-tooltip': 'Assign ' + window.CMULAB.term.toLowerCase(), onClick: _this2.togglePrecept },
                       React.createElement(
                         'span',
                         { className: 'icon has-text-info' },
@@ -133,7 +133,7 @@ var DataTable = function (_React$Component) {
                             React.createElement(
                               'div',
                               { className: 'control' },
-                              React.createElement('input', { className: 'input is-small', type: 'text', placeholder: 'Example: quacks precept', onChange: _this2.onChangePrecept })
+                              React.createElement('input', { className: 'input is-small', type: 'text', placeholder: 'Example: quacks ' + window.CMULAB.term.toLowerCase(), onChange: _this2.onChangePrecept })
                             )
                           ),
                           React.createElement(
@@ -143,7 +143,9 @@ var DataTable = function (_React$Component) {
                               'label',
                               { className: 'checkbox' },
                               React.createElement('input', { type: 'checkbox', onChange: _this2.onChangePreserve }),
-                              '\xA0 Preserve existing precept designations'
+                              '\xA0 Preserve existing ',
+                              window.CMULAB.term.toLowerCase(),
+                              ' designations'
                             )
                           ),
                           React.createElement(

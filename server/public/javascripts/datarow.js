@@ -35,7 +35,7 @@ var DataRow = function (_React$Component) {
     value: function toggleGood() {
       var _this2 = this;
 
-      axios.post('/precept/admin/togglegood', {
+      axios.post('/admin/togglegood', {
         _id: this.props._id,
         good: !this.state.good
       }).then(function (res) {

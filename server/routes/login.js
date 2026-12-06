@@ -1,5 +1,6 @@
 const express = require('express');
 const passport = require('passport');
+const { url } = require('./../util/branding');
 
 const router = express.Router();
 
@@ -22,11 +23,11 @@ router.get('/callback',
   (req, res) => {
     // redirect to original page if that exists
     // otherwise, redirect to home for TAs or the qrcode for students
-    const default_path = req.user.student ? '/precept/qrcode' : '/precept/ta';
+    const default_path = req.user.student ? url('/qrcode') : url('/ta');
 
     let redirect;
     if (req.session.oauth2return) {
-      redirect = `/precept${req.session.oauth2return}`;
+      redirect = url(req.session.oauth2return);
       delete req.session.oauth2return;
     } else {
       redirect = default_path;

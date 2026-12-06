@@ -52,7 +52,7 @@ class FlagDropdown extends React.Component {
                 <i className='fas fa-lightbulb'></i>
               </span>
               &nbsp;
-               Go to the <a href='/admin/students'>students page</a> to update student registration data.
+               Go to the <a href={`${window.CMULAB.basePath}/admin/students`}>students page</a> to update student registration data.
             </p>
           }
           {(flags.attempt || flags.section) &&
@@ -61,7 +61,7 @@ class FlagDropdown extends React.Component {
                 <i className='fas fa-lightbulb'></i>
               </span>
               &nbsp;
-              Update section and time slot data <a href='/admin/settings'>in settings</a>.
+              Update section and time slot data <a href={`${window.CMULAB.basePath}/admin/config`}>in settings</a>.
             </p>
           }
         </div>
